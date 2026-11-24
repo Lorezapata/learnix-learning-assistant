@@ -28,3 +28,4 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+- Conversation state lives in a React context (src/components/learnix/store.tsx) mounted in __root; MVP has no backend so history is in-memory.
