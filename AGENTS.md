@@ -29,3 +29,4 @@ use the editor.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
 - Conversation state lives in a React context (src/components/learnix/store.tsx) mounted in __root; MVP has no backend so history is in-memory.
+- Educational answers, ethical detection rules and scenario evaluations are deterministic local TypeScript modules under src/lib; this preserves the frontend-only prototype and makes every test result reproducible.

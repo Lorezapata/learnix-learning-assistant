@@ -1,6 +1,6 @@
 import { Link, useNavigate } from "@tanstack/react-router";
 import { useState, type ReactNode } from "react";
-import { Menu, MessageSquare, Plus, ShieldCheck, Sparkles, UserRound } from "lucide-react";
+import { FlaskConical, Menu, MessageSquare, Plus, ShieldCheck, Sparkles, UserRound } from "lucide-react";
 import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
@@ -43,6 +43,9 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
       <div className="flex flex-col gap-2 border-t border-border pt-4">
         <Link to="/ethics" onClick={onNavigate} className="nav-item" activeProps={{ className: "nav-item-active" }}>
           <ShieldCheck className="size-4" /> Ethics & Privacy
+        </Link>
+        <Link to="/ethical-testing" onClick={onNavigate} className="nav-item" activeProps={{ className: "nav-item-active" }}>
+          <FlaskConical className="size-4" /> Ethical Testing
         </Link>
         <Button variant="outline" onClick={() => { setCoachOpen(true); onNavigate?.(); }} className="w-full justify-start">
           <UserRound /> Talk to a Coach

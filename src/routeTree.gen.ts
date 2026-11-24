@@ -10,11 +10,17 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as EthicalTestingRouteImport } from './routes/ethical-testing'
 import { Route as EthicsRouteImport } from './routes/ethics'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EthicalTestingRoute = EthicalTestingRouteImport.update({
+  id: '/ethical-testing',
+  path: '/ethical-testing',
   getParentRoute: () => rootRouteImport,
 } as any)
 const EthicsRoute = EthicsRouteImport.update({
@@ -25,27 +31,31 @@ const EthicsRoute = EthicsRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/ethical-testing': typeof EthicalTestingRoute
   '/ethics': typeof EthicsRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/ethical-testing': typeof EthicalTestingRoute
   '/ethics': typeof EthicsRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/ethical-testing': typeof EthicalTestingRoute
   '/ethics': typeof EthicsRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/ethics'
+  fullPaths: '/' | '/ethical-testing' | '/ethics'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/ethics'
-  id: '__root__' | '/' | '/ethics'
+  to: '/' | '/ethical-testing' | '/ethics'
+  id: '__root__' | '/' | '/ethical-testing' | '/ethics'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  EthicalTestingRoute: typeof EthicalTestingRoute
   EthicsRoute: typeof EthicsRoute
 }
 
@@ -56,6 +66,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ethical-testing': {
+      id: '/ethical-testing'
+      path: '/ethical-testing'
+      fullPath: '/ethical-testing'
+      preLoaderRoute: typeof EthicalTestingRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/ethics': {
@@ -70,6 +87,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  EthicalTestingRoute: EthicalTestingRoute,
   EthicsRoute: EthicsRoute,
 }
 export const routeTree = rootRouteImport

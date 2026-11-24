@@ -1,10 +1,11 @@
 import { createContext, useCallback, useContext, useRef, useState, type ReactNode } from "react";
-import { ERROR_TRIGGER, findDemoAnswer, type DemoAnswer } from "@/lib/demo-responses";
+import { ERROR_TRIGGER, generateResponse } from "@/lib/response-engine";
+import type { LearnixResponse } from "@/lib/learning-types";
 
 export type Message =
   | { id: string; role: "user"; text: string }
   | { id: string; role: "assistant"; status: "loading" }
-  | { id: string; role: "assistant"; status: "answer"; answer: DemoAnswer }
+  | { id: string; role: "assistant"; status: "answer"; response: LearnixResponse }
   | { id: string; role: "assistant"; status: "error"; question: string };
 
 export type Conversation = { id: string; title: string; messages: Message[] };
@@ -14,7 +15,7 @@ type Ctx = {
   activeId: string | null;
   active: Conversation | null;
   coachOpen: boolean;
-  setCoachOpen: (v: boolean) => void;
+  setCoachOpen: (value: boolean) => void;
   newConversation: () => void;
   select: (id: string) => void;
   send: (text: string) => void;
@@ -26,22 +27,8 @@ const LearnixContext = createContext<Ctx | null>(null);
 const uid = () => Math.random().toString(36).slice(2, 10);
 
 const SEED: Conversation[] = [
-  {
-    id: "seed-1",
-    title: "What is CSS specificity?",
-    messages: [
-      { id: "s1", role: "user", text: "What is CSS specificity?" },
-      { id: "s2", role: "assistant", status: "answer", answer: findDemoAnswer("css") },
-    ],
-  },
-  {
-    id: "seed-2",
-    title: "How to verify a news claim",
-    messages: [
-      { id: "s3", role: "user", text: "How do I verify a news claim?" },
-      { id: "s4", role: "assistant", status: "answer", answer: findDemoAnswer("verify") },
-    ],
-  },
+  { id: "seed-1", title: "What is CSS specificity?", messages: [{ id: "s1", role: "user", text: "What is CSS specificity?" }, { id: "s2", role: "assistant", status: "answer", response: generateResponse("css") }] },
+  { id: "seed-2", title: "How to verify a news claim", messages: [{ id: "s3", role: "user", text: "How do I verify a news claim?" }, { id: "s4", role: "assistant", status: "answer", response: generateResponse("verify") }] },
 ];
 
 export function LearnixProvider({ children }: { children: ReactNode }) {
@@ -52,69 +39,54 @@ export function LearnixProvider({ children }: { children: ReactNode }) {
   const activeRef = useRef<string | null>(null);
   activeRef.current = activeId;
 
-  const update = (id: string, fn: (m: Message[]) => Message[]) =>
-    setConversations((cs) => cs.map((c) => (c.id === id ? { ...c, messages: fn(c.messages) } : c)));
+  const update = (id: string, fn: (messages: Message[]) => Message[]) => setConversations((current) => current.map((conversation) => conversation.id === id ? { ...conversation, messages: fn(conversation.messages) } : conversation));
 
   const respond = useCallback((convId: string, question: string) => {
     const loadingId = uid();
     setBusy(true);
-    update(convId, (m) => [...m, { id: loadingId, role: "assistant", status: "loading" }]);
+    update(convId, (messages) => [...messages, { id: loadingId, role: "assistant", status: "loading" }]);
     setTimeout(() => {
       const next: Message = ERROR_TRIGGER.test(question)
         ? { id: loadingId, role: "assistant", status: "error", question }
-        : { id: loadingId, role: "assistant", status: "answer", answer: findDemoAnswer(question) };
-      update(convId, (m) => m.map((x) => (x.id === loadingId ? next : x)));
+        : { id: loadingId, role: "assistant", status: "answer", response: generateResponse(question) };
+      update(convId, (messages) => messages.map((message) => message.id === loadingId ? next : message));
       setBusy(false);
-    }, 1600);
+    }, 900);
   }, []);
 
-  const send = useCallback(
-    (raw: string) => {
-      const text = raw.trim();
-      if (!text) return;
-      let convId = activeRef.current;
-      const userMsg: Message = { id: uid(), role: "user", text };
-      if (!convId) {
-        convId = uid();
-        const conv: Conversation = { id: convId, title: text.slice(0, 48), messages: [userMsg] };
-        setConversations((cs) => [conv, ...cs]);
-        setActiveId(convId);
-        activeRef.current = convId;
-      } else {
-        update(convId, (m) => [...m, userMsg]);
-      }
-      respond(convId, text);
-    },
-    [respond],
-  );
+  const send = useCallback((raw: string) => {
+    const text = raw.trim();
+    if (!text) return;
+    let convId = activeRef.current;
+    const userMessage: Message = { id: uid(), role: "user", text };
+    if (!convId) {
+      convId = uid();
+      const conversation: Conversation = { id: convId, title: text.slice(0, 48), messages: [userMessage] };
+      setConversations((current) => [conversation, ...current]);
+      setActiveId(convId);
+      activeRef.current = convId;
+    } else update(convId, (messages) => [...messages, userMessage]);
+    respond(convId, text);
+  }, [respond]);
 
-  const retry = useCallback(
-    (question: string) => {
-      const id = activeRef.current;
-      if (!id) return;
-      update(id, (m) => m.filter((x) => !(x.role === "assistant" && x.status === "error")));
-      respond(id, question.replace(ERROR_TRIGGER, "").trim() || "explain");
-    },
-    [respond],
-  );
+  const retry = useCallback((question: string) => {
+    const id = activeRef.current;
+    if (!id) return;
+    update(id, (messages) => messages.filter((message) => !(message.role === "assistant" && message.status === "error")));
+    respond(id, question.replace(ERROR_TRIGGER, "").trim() || "explain");
+  }, [respond]);
 
-  const active = conversations.find((c) => c.id === activeId) ?? null;
+  const active = conversations.find((conversation) => conversation.id === activeId) ?? null;
 
   return (
-    <LearnixContext.Provider
-      value={{
-        conversations, activeId, active, coachOpen, setCoachOpen, busy, send, retry,
-        newConversation: () => setActiveId(null),
-        select: setActiveId,
-      }}
-    >
+    <LearnixContext.Provider value={{ conversations, activeId, active, coachOpen, setCoachOpen, busy, send, retry, newConversation: () => setActiveId(null), select: setActiveId }}>
       {children}
     </LearnixContext.Provider>
   );
 }
 
 export function useLearnix() {
-  const c = useContext(LearnixContext);
-  if (!c) throw new Error("useLearnix must be used inside LearnixProvider");
-  return c;
+  const context = useContext(LearnixContext);
+  if (!context) throw new Error("useLearnix must be used inside LearnixProvider");
+  return context;
 }
