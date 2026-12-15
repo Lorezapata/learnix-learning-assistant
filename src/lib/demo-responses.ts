@@ -5,10 +5,10 @@ export { ERROR_TRIGGER, findDemoAnswer, generateResponse } from "./response-engi
 export type { DemoAnswer } from "./learning-types";
 
 export const SUGGESTIONS = [
-  "Explícame cómo funciona JavaScript desde cero.",
-  "¿Cómo puedo saber si una respuesta de inteligencia artificial es verdadera?",
-  "Teach me something new today.",
-  "Help me analyze and verify information.",
+  "¿Qué técnica de estudio puedo probar?",
+  "¿Qué es la metacognición?",
+  "Me distraigo mucho cuando estudio. ¿Qué puedo hacer?",
+  "¿Cómo organizo mi tiempo de estudio?",
 ];
 
 export const CRITICAL_PROMPTS = [

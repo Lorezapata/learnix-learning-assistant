@@ -30,3 +30,5 @@ use the editor.
 <!-- LOVABLE:END -->
 - Conversation state lives in a React context (src/components/learnix/store.tsx) mounted in __root; MVP has no backend so history is in-memory.
 - Educational answers, ethical detection rules and scenario evaluations are deterministic local TypeScript modules under src/lib; this preserves the frontend-only prototype and makes every test result reproducible.
+
+- The chat engine selects concise study-focused entries from autonomous-learning.ts and applies independent ethical rules first; expansion requires an explicit request so normal answers remain short.

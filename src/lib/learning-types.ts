@@ -11,6 +11,7 @@ export type Source = {
   organization?: string;
   url: string;
   type: SourceType;
+  section?: string;
 };
 
 export type Concept = { term: string; definition: string };

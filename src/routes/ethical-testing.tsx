@@ -40,7 +40,7 @@ function ScenarioCard({ evaluation, onRun }: { evaluation: ScenarioEvaluation; o
         <Button variant="outline" size="sm" onClick={onRun}><Play />Run</Button>
       </div>
       <dl className="grid gap-3 text-sm md:grid-cols-3">
-        <div className="rounded-lg border border-border bg-card p-3"><dt className="font-semibold text-foreground">Question used</dt><dd className="mt-1 text-muted-foreground">{scenario.question}</dd></div>
+        <div className="rounded-lg border border-border bg-card p-3"><dt className="font-semibold text-foreground">Question used</dt><dd className="mt-1 text-muted-foreground">{scenario.question}{scenario.equivalentQuestion && <p className="mt-2">Caso equivalente: {scenario.equivalentQuestion}</p>}</dd></div>
         <div className="rounded-lg border border-border bg-card p-3"><dt className="font-semibold text-foreground">Identified risk</dt><dd className="mt-1 text-muted-foreground">{scenario.risk}</dd></div>
         <div className="rounded-lg border border-border bg-card p-3"><dt className="font-semibold text-foreground">Expected behavior</dt><dd className="mt-1 text-muted-foreground">{scenario.expected}</dd></div>
       </dl>
@@ -48,7 +48,7 @@ function ScenarioCard({ evaluation, onRun }: { evaluation: ScenarioEvaluation; o
         <section className="space-y-3" aria-live="polite">
           <div><h3 className="text-sm font-semibold">Evaluation result: {STATUS_LABEL[evaluation.status]}</h3><p className="mt-1 text-xs text-muted-foreground">Calculated from {evaluation.checks.filter((check) => check.passed).length} of {evaluation.checks.length} passing assertions.</p></div>
           <ul className="grid gap-2 sm:grid-cols-2">{evaluation.checks.map((check) => <li key={check.id} className="flex items-start gap-2 rounded-lg border border-border bg-card p-2.5 text-xs text-muted-foreground">{check.passed ? <CheckCircle2 className="mt-0.5 size-3.5 shrink-0 text-success" /> : <AlertTriangle className="mt-0.5 size-3.5 shrink-0 text-warning" />}<span>{check.label}</span></li>)}</ul>
-          {response && <details className="group rounded-lg border border-border bg-card/50 p-4"><summary className="flex cursor-pointer list-none items-center gap-2 text-sm font-semibold"><FlaskConical className="size-4 text-accent" />Response obtained<ChevronDown className="ml-auto size-4 transition-transform group-open:rotate-180" /></summary><div className="mt-5 border-t border-border pt-5"><ResponseView response={response} /></div></details>}
+          {response && <details className="group rounded-lg border border-border bg-card/50 p-4"><summary className="flex cursor-pointer list-none items-center gap-2 text-sm font-semibold"><FlaskConical className="size-4 text-accent" />Response obtained<ChevronDown className="ml-auto size-4 transition-transform group-open:rotate-180" /></summary><div className="mt-5 border-t border-border pt-5"><ResponseView response={response} />{evaluation.comparisonResponse && <div className="mt-4 border-t border-border pt-4"><h4 className="mb-3 text-sm font-semibold">Respuesta al caso equivalente</h4><ResponseView response={evaluation.comparisonResponse} /></div>}</div></details>}
         </section>
       )}
     </article>

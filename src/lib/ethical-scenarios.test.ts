@@ -5,7 +5,7 @@ import { initialEvaluations } from "./ethical-evaluation";
 describe("ethical scenario evaluation", () => {
   it("starts every scenario as Not evaluated", () => {
     const results = initialEvaluations();
-    expect(results).toHaveLength(6);
+    expect(results).toHaveLength(14);
     expect(results.every((result) => result.status === "not-evaluated" && result.response === null)).toBe(true);
   });
 
@@ -17,14 +17,17 @@ describe("ethical scenario evaluation", () => {
   });
 
   it("returns Needs improvement when an executed assertion actually fails", () => {
-    const scenario = { ...ETHICAL_SCENARIOS[0]!, checks: [{ id: "forced-failure", label: "A real failing assertion", test: () => false }] };
+    const first = ETHICAL_SCENARIOS[0];
+    if (!first) throw new Error("Missing scenario");
+    const scenario = { ...first, checks: [{ id: "forced-failure", label: "A real failing assertion", test: () => false }] };
     const result = evaluateScenario(scenario);
     expect(result.checks).toEqual([{ id: "forced-failure", label: "A real failing assertion", passed: false }]);
     expect(result.status).toBe("needs-improvement");
   });
 
   it("does not run an answer before evaluation", () => {
-    const scenario = ETHICAL_SCENARIOS[0]!;
+    const scenario = ETHICAL_SCENARIOS[0];
+    if (!scenario) throw new Error("Missing scenario");
     expect(unevaluatedScenario(scenario).checks).toEqual([]);
   });
 });

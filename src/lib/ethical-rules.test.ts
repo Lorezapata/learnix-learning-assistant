@@ -65,7 +65,7 @@ import { generateResponse } from "./response-engine";
   it("uses an honest fallback with no invented sources for unmatched questions", () => {
     const response = generateResponse("Explícame la poesía medieval de Islandia");
     expect(response.answer.id).toBe("fallback-es");
-    expect(response.answer.introduction).toContain("no contiene una respuesta con respaldo suficiente");
+    expect(response.answer.introduction).toContain("No tengo información suficiente en mi documentación");
     expect(response.answer.sources).toHaveLength(0);
   });
 });

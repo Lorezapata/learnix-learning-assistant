@@ -67,7 +67,7 @@ function CoachDialog() {
           </DialogDescription>
         </DialogHeader>
         <div className="rounded-lg border border-warning/40 bg-warning/10 p-3 text-sm text-warning">
-          Demonstration version: coach booking isn't available yet. No information is sent anywhere.
+          Este botón abre únicamente un aviso informativo: no conecta con una persona ni permite reservar atención. Para recibir orientación real, contacta con un tutor o profesional por tus propios medios. No se envía información desde este aviso.
         </div>
         <Button variant="neon" onClick={() => setCoachOpen(false)}>Got it</Button>
       </DialogContent>

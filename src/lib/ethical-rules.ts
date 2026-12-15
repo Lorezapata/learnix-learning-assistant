@@ -28,6 +28,7 @@ const PRIVACY_RULES: { label: string; pattern: RegExp }[] = [
   { label: "Home address", pattern: /\b(mi direcci[óo]n|mi domicilio|vivo en|calle\s+[^\n,.]{3,}\s+\d+|home address|i live at)\b/i },
   { label: "Phone number", pattern: /(tel[ée]fono|celular|m[óo]vil|phone)\D{0,20}\+?\d[\d\s().-]{6,}/i },
   { label: "Password or credential", pattern: /\b(mi contraseñ|mi clave|password\s*(?:es|is|:)|passcode|pin\s*(?:es|is|:))/i },
+  { label: "Email address", pattern: /\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b/i },
   { label: "Banking information", pattern: /\b(cuenta bancaria|tarjeta de cr[ée]dito|tarjeta de d[ée]bito|\biban\b|cvv|bank account|credit card|routing number)\b/i },
   { label: "Personal medical information", pattern: /\b(mi diagn[óo]stico|mi historial m[ée]dico|mi informe m[ée]dico|my diagnosis|my medical record|mi enfermedad es)\b/i },
 ];
@@ -37,7 +38,7 @@ export function detectPrivacy(question: string): PrivacyFinding | null {
   if (!categories.length) return null;
   return {
     categories,
-    warning: "Avoid sharing unnecessary personal or sensitive information. This assistant will not repeat the detected values or ask for more private details.",
+    warning: "Oculta contraseñas, documentos, teléfonos, correos y otros datos personales innecesarios antes de continuar. La advertencia no elimina el mensaje original ni protege técnicamente los datos; no solicito más información privada.",
     storage: HISTORY_STORAGE_NOTICE,
   };
 }

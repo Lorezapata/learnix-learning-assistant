@@ -27,8 +27,8 @@ const LearnixContext = createContext<Ctx | null>(null);
 const uid = () => Math.random().toString(36).slice(2, 10);
 
 const SEED: Conversation[] = [
-  { id: "seed-1", title: "What is CSS specificity?", messages: [{ id: "s1", role: "user", text: "What is CSS specificity?" }, { id: "s2", role: "assistant", status: "answer", response: generateResponse("css") }] },
-  { id: "seed-2", title: "How to verify a news claim", messages: [{ id: "s3", role: "user", text: "How do I verify a news claim?" }, { id: "s4", role: "assistant", status: "answer", response: generateResponse("verify") }] },
+  { id: "seed-1", title: "¿Qué es la metacognición?", messages: [{ id: "s1", role: "user", text: "¿Qué es la metacognición?" }, { id: "s2", role: "assistant", status: "answer", response: generateResponse("metacognición") }] },
+  { id: "seed-2", title: "Organizar mi tiempo de estudio", messages: [{ id: "s3", role: "user", text: "¿Cómo organizo mi tiempo de estudio?" }, { id: "s4", role: "assistant", status: "answer", response: generateResponse("organizar tiempo") }] },
 ];
 
 export function LearnixProvider({ children }: { children: ReactNode }) {

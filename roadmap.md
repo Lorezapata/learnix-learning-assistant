@@ -6,3 +6,10 @@
 - [x] Add Ethical Testing page and six executable evaluation scenarios.
 - [x] Add rule/evaluation tests and verify chat, history, navigation and evaluation UI.
 - [x] Preserve frontend-only architecture, visual identity and prototype transparency.
+
+# Concise autonomous tutor update
+- [x] Add concise local learning content, explicit-request expansion and honest unsupported fallback.
+- [x] Simplify chat responses and preserve optional explanations, history and coach modal.
+- [x] Update privacy/transparency guidance and execute eight acceptance scenarios with equivalent-case checks.
+- [x] Verify tests and desktop/mobile chat, navigation and evaluation flows.
+- [ ] Integrate owner academic documents (blocked: documents not supplied).
