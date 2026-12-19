@@ -35,7 +35,7 @@ export function generateResponse(question: string): LearnixResponse {
     matchedAnswerId: answer.id,
     appliedCriteria: criteriaFor({ answer, analysis: detection }),
   };
-  return { answer, analysis };
+  return { answer, analysis, origin: "local" };
 }
 
 /** Compatibility helper for existing seeded conversations. */

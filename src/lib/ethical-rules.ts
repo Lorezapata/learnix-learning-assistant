@@ -1,7 +1,7 @@
 import type { BiasFinding, ImpactFinding, PrivacyFinding } from "./learning-types";
 
-export const PROTOTYPE_NOTICE = "LEARNIX is currently operating with predefined educational responses. No external AI model is connected yet.";
-export const HISTORY_STORAGE_NOTICE = "The current conversation history exists only in this open tab's memory and is not sent to a database. Refreshing or closing the page clears it; no anonymization, encryption or automatic deletion is claimed.";
+export const PROTOTYPE_NOTICE = "LEARNIX combines local ethical rules and educational content with OpenRouter for eligible study questions. Protected questions stay local; sources remain predefined and are not verified in real time.";
+export const HISTORY_STORAGE_NOTICE = "The conversation history exists only in this open tab's memory and is not sent to a database. Eligible current questions are sent to OpenRouter, but conversation history is not. Refreshing or closing the page clears the history; no anonymization, encryption or automatic deletion is claimed.";
 
 type BiasRule = { category: BiasFinding["category"]; pattern: RegExp; assumption: string };
 const BIAS_RULES: BiasRule[] = [

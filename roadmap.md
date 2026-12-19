@@ -13,3 +13,8 @@
 - [x] Update privacy/transparency guidance and execute eight acceptance scenarios with equivalent-case checks.
 - [x] Verify tests and desktop/mobile chat, navigation and evaluation flows.
 - [ ] Integrate owner academic documents (blocked: documents not supplied).
+
+# OpenRouter connection
+- [ ] Add a server-only OpenRouter call while preserving local ethical protection and sources.
+- [ ] Connect the existing chat loading, history, answer and error states to the server function.
+- [ ] Run unit tests and verify a real eligible question without exposing the API key.

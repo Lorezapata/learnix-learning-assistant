@@ -35,7 +35,7 @@ function Loading() {
   return (
     <div className="glass-card flex w-fit items-center gap-3" role="status" aria-live="polite">
       <span className="flex gap-1">{[0, 1, 2].map((i) => <span key={i} className="size-2 animate-bounce rounded-full bg-accent" style={{ animationDelay: `${i * 150}ms` }} />)}</span>
-      <div className="text-sm"><div className="font-medium">Preparando una respuesta local...</div><div className="text-muted-foreground">Pensando con contenido predefinido, sin modelo externo.</div></div>
+      <div className="text-sm"><div className="font-medium">Preparando una respuesta educativa...</div><div className="text-muted-foreground">Aplicando reglas locales y, cuando corresponde, OpenRouter.</div></div>
     </div>
   );
 }
@@ -52,7 +52,7 @@ function Answer({ response, onFollow }: { response: LearnixResponse; onFollow: (
   return (
     <article className="glass-card space-y-5 animate-in fade-in slide-in-from-bottom-2 duration-300">
       <div className="flex flex-wrap items-center gap-2">
-        <span className="rounded-full border border-primary/40 bg-primary/10 px-2.5 py-0.5 text-xs font-medium text-primary">Predefined educational response</span>
+        <span className="rounded-full border border-primary/40 bg-primary/10 px-2.5 py-0.5 text-xs font-medium text-primary">{response.origin === "openrouter" ? "OpenRouter · AI-assisted response" : "Predefined educational response"}</span>
         <Button variant="ghost" size="sm" className="ml-auto" onClick={copy}>{copied ? <Check /> : <Copy />} Copy</Button>
       </div>
       <ResponseView response={response} />

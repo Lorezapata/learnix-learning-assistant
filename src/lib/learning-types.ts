@@ -65,6 +65,7 @@ export type ResponseAnalysis = {
 export type LearnixResponse = {
   answer: EducationalAnswer;
   analysis: ResponseAnalysis;
+  origin: "local" | "openrouter";
 };
 
 /** Kept as an alias for existing imports from the first prototype. */

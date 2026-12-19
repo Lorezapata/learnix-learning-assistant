@@ -1,4 +1,6 @@
 import { createContext, useCallback, useContext, useRef, useState, type ReactNode } from "react";
+import { useServerFn } from "@tanstack/react-start";
+import { requestChatResponse } from "@/lib/openrouter.functions";
 import { ERROR_TRIGGER, generateResponse } from "@/lib/response-engine";
 import type { LearnixResponse } from "@/lib/learning-types";
 
@@ -32,6 +34,7 @@ const SEED: Conversation[] = [
 ];
 
 export function LearnixProvider({ children }: { children: ReactNode }) {
+  const requestChat = useServerFn(requestChatResponse);
   const [conversations, setConversations] = useState<Conversation[]>(SEED);
   const [activeId, setActiveId] = useState<string | null>(null);
   const [coachOpen, setCoachOpen] = useState(false);
@@ -46,13 +49,25 @@ export function LearnixProvider({ children }: { children: ReactNode }) {
     setBusy(true);
     update(convId, (messages) => [...messages, { id: loadingId, role: "assistant", status: "loading" }]);
     setTimeout(() => {
-      const next: Message = ERROR_TRIGGER.test(question)
-        ? { id: loadingId, role: "assistant", status: "error", question }
-        : { id: loadingId, role: "assistant", status: "answer", response: generateResponse(question) };
-      update(convId, (messages) => messages.map((message) => message.id === loadingId ? next : message));
-      setBusy(false);
+      void (async () => {
+        let next: Message;
+        if (ERROR_TRIGGER.test(question)) {
+          next = { id: loadingId, role: "assistant", status: "error", question };
+        } else {
+          try {
+            const result = await requestChat({ data: { question } });
+            next = result.ok
+              ? { id: loadingId, role: "assistant", status: "answer", response: result.response }
+              : { id: loadingId, role: "assistant", status: "error", question };
+          } catch {
+            next = { id: loadingId, role: "assistant", status: "error", question };
+          }
+        }
+        update(convId, (messages) => messages.map((message) => message.id === loadingId ? next : message));
+        setBusy(false);
+      })();
     }, 900);
-  }, []);
+  }, [requestChat]);
 
   const send = useCallback((raw: string) => {
     const text = raw.trim();

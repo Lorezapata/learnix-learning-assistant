@@ -28,7 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
-- Conversation state lives in a React context (src/components/learnix/store.tsx) mounted in __root; MVP has no backend so history is in-memory.
-- Educational answers, ethical detection rules and scenario evaluations are deterministic local TypeScript modules under src/lib; this preserves the frontend-only prototype and makes every test result reproducible.
+- Conversation state lives in a React context (src/components/learnix/store.tsx) mounted in __root; history stays in-memory and only the eligible current question is sent to the chat server function.
+- Educational answers, ethical detection rules and scenario evaluations remain deterministic local TypeScript modules under src/lib; OpenRouter is called only through openrouter.functions.ts for eligible study answers, never for Ethical Testing or protected responses.
 
-- The chat engine selects concise study-focused entries from autonomous-learning.ts and applies independent ethical rules first; expansion requires an explicit request so normal answers remain short.
+- The chat engine selects concise study-focused entries from autonomous-learning.ts and applies independent ethical rules first; OpenRouter may rewrite matched content, while sources and protection responses stay local and expansion requires an explicit request.
